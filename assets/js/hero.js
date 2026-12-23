@@ -4,7 +4,9 @@ const DPR = Math.min(devicePixelRatio || 1, 2);
 
 const c=document.getElementById('hero-bg'),x=c.getContext('2d');
 function rs(){c.width=innerWidth*DPR;c.height=innerHeight*DPR;x.setTransform(DPR,0,0,DPR,0,0);}
-rs();addEventListener('resize',rs);
+rs();
+// resizing clears the canvas; with reduced motion there is no animation loop to repaint it
+addEventListener('resize',()=>{rs();if(prefersReduced)frame();});
 const w=()=>innerWidth,h=()=>innerHeight;
 
 // brighter starfield
@@ -114,8 +116,14 @@ function frame(){
 }
 
 const words=["Non-Terrestrial Networks","Integrated Access & Backhaul","UAV & HAP Edge Computing","6G Connectivity","Satellite IoT","MIMO Beamforming"];
-let wi=0;const el=document.getElementById('rot');el.style.transition='opacity .25s';
-setInterval(()=>{wi=(wi+1)%words.length;el.style.opacity=0;setTimeout(()=>{el.textContent=words[wi];el.style.opacity=1;},250);},2400);
+let wi=0,rotPaused=false;const el=document.getElementById('rot');el.style.transition='opacity .25s';
+// keyword stays still with reduced motion, and pauses while the pointer is over the line
+if(!prefersReduced){
+  const roleLine=el.parentElement;
+  roleLine.addEventListener('mouseenter',()=>{rotPaused=true;});
+  roleLine.addEventListener('mouseleave',()=>{rotPaused=false;});
+  setInterval(()=>{if(rotPaused||document.hidden)return;wi=(wi+1)%words.length;el.style.opacity=0;setTimeout(()=>{el.textContent=words[wi];el.style.opacity=1;},250);},2400);
+}
 
 let running = true;
 document.addEventListener('visibilitychange', ()=>{ running = !document.hidden; if(running && !prefersReduced) requestAnimationFrame(frame); });

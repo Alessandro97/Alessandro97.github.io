@@ -13,17 +13,31 @@
   <meta name="twitter:card" content="summary"/>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
-  <link rel="stylesheet" href="assets/css/fontawesome-all.min.css"/>
+  <link rel="preload" href="assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="assets/css/site.css"/>
 </head>
 <body>
+  <!-- Icons: Font Awesome Free 5.9.0 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-bars" viewBox="0 0 448 512"><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"/></symbol>
+    <symbol id="i-broadcast-tower" viewBox="0 0 640 512"><path d="M150.94 192h33.73c11.01 0 18.61-10.83 14.86-21.18-4.93-13.58-7.55-27.98-7.55-42.82s2.62-29.24 7.55-42.82C203.29 74.83 195.68 64 184.67 64h-33.73c-7.01 0-13.46 4.49-15.41 11.23C130.64 92.21 128 109.88 128 128c0 18.12 2.64 35.79 7.54 52.76 1.94 6.74 8.39 11.24 15.4 11.24zM89.92 23.34C95.56 12.72 87.97 0 75.96 0H40.63c-6.27 0-12.14 3.59-14.74 9.31C9.4 45.54 0 85.65 0 128c0 24.75 3.12 68.33 26.69 118.86 2.62 5.63 8.42 9.14 14.61 9.14h34.84c12.02 0 19.61-12.74 13.95-23.37-49.78-93.32-16.71-178.15-.17-209.29zM614.06 9.29C611.46 3.58 605.6 0 599.33 0h-35.42c-11.98 0-19.66 12.66-14.02 23.25 18.27 34.29 48.42 119.42.28 209.23-5.72 10.68 1.8 23.52 13.91 23.52h35.23c6.27 0 12.13-3.58 14.73-9.29C630.57 210.48 640 170.36 640 128s-9.42-82.48-25.94-118.71zM489.06 64h-33.73c-11.01 0-18.61 10.83-14.86 21.18 4.93 13.58 7.55 27.98 7.55 42.82s-2.62 29.24-7.55 42.82c-3.76 10.35 3.85 21.18 14.86 21.18h33.73c7.02 0 13.46-4.49 15.41-11.24 4.9-16.97 7.53-34.64 7.53-52.76 0-18.12-2.64-35.79-7.54-52.76-1.94-6.75-8.39-11.24-15.4-11.24zm-116.3 100.12c7.05-10.29 11.2-22.71 11.2-36.12 0-35.35-28.63-64-63.96-64-35.32 0-63.96 28.65-63.96 64 0 13.41 4.15 25.83 11.2 36.12l-130.5 313.41c-3.4 8.15.46 17.52 8.61 20.92l29.51 12.31c8.15 3.4 17.52-.46 20.91-8.61L244.96 384h150.07l49.2 118.15c3.4 8.16 12.76 12.01 20.91 8.61l29.51-12.31c8.15-3.4 12-12.77 8.61-20.92l-130.5-313.41zM271.62 320L320 203.81 368.38 320h-96.76z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 512 512"><path d="M216 0h80c13.3 0 24 10.7 24 24v168h87.7c17.8 0 26.7 21.5 14.1 34.1L269.7 378.3c-7.5 7.5-19.8 7.5-27.3 0L90.1 226.1c-12.6-12.6-3.7-34.1 14.1-34.1H192V24c0-13.3 10.7-24 24-24zm296 376v112c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V376c0-13.3 10.7-24 24-24h146.7l49 49c20.1 20.1 52.5 20.1 72.6 0l49-49H488c13.3 0 24 10.7 24 24zm-124 88c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20zm64 0c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20z"/></symbol>
+    <symbol id="i-envelope" viewBox="0 0 512 512"><path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+    <symbol id="i-graduation-cap" viewBox="0 0 640 512"><path d="M622.34 153.2L343.4 67.5c-15.2-4.67-31.6-4.67-46.79 0L17.66 153.2c-23.54 7.23-23.54 38.36 0 45.59l48.63 14.94c-10.67 13.19-17.23 29.28-17.88 46.9C38.78 266.15 32 276.11 32 288c0 10.78 5.68 19.85 13.86 25.65L20.33 428.53C18.11 438.52 25.71 448 35.94 448h56.11c10.24 0 17.84-9.48 15.62-19.47L82.14 313.65C90.32 307.85 96 298.78 96 288c0-11.57-6.47-21.25-15.66-26.87.76-15.02 8.44-28.3 20.69-36.72L296.6 284.5c9.06 2.78 26.44 6.25 46.79 0l278.95-85.7c23.55-7.24 23.55-38.36 0-45.6zM352.79 315.09c-28.53 8.76-52.84 3.92-65.59 0l-145.02-44.55L128 384c0 35.35 85.96 64 192 64s192-28.65 192-64l-14.18-113.47-145.03 44.56z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol>
+    <symbol id="i-paper-plane" viewBox="0 0 512 512"><path d="M476 3.2L12.5 270.6c-18.1 10.4-15.8 35.6 2.2 43.2L121 358.4l287.3-253.2c5.5-4.9 13.3 2.6 8.6 8.3L176 407v80.5c0 23.6 28.5 32.9 42.5 15.8L282 426l124.6 52.2c14.2 6 30.4-2.9 33-18.2l72-432C515 7.8 493.3-6.8 476 3.2z"/></symbol>
+    <symbol id="i-satellite" viewBox="0 0 512 512"><path d="M502.7 265l-80.3-80.4 47.8-47.9c13.1-13.1 13.1-34.4 0-47.5l-47.5-47.5c-13.1-13.1-34.4-13.1-47.5 0l-47.8 47.9-80.3-80.3C240.8 3.1 232.7 0 224.5 0S208.2 3.1 202 9.3L105.3 106c-12.4 12.4-12.4 32.6 0 45.1l80.3 80.4-9.8 9.8C122.1 217 59.6 218.6 7.3 246.7c-8.5 4.6-9.6 16.4-2.8 23.2L112 377.4l-17.8 17.8c-2.6-.7-5-1.6-7.8-1.6-17.7 0-32 14.3-32 32s14.3 32 32 32 32-14.3 32-32c0-2.8-.9-5.2-1.6-7.8l17.8-17.8 107.5 107.5c6.8 6.8 18.7 5.7 23.2-2.8 28.1-52.3 29.7-114.8 5.4-168.5l9.9-9.9 80.3 80.4c6.2 6.2 14.4 9.3 22.5 9.3s16.3-3.1 22.5-9.3l96.7-96.7c12.5-12.4 12.5-32.6.1-45zm-352-136.5l73.8-73.8 68.9 68.9-73.8 73.8-68.9-68.9zm232.8 232.8l-68.9-68.9 73.8-73.8 68.9 68.9-73.8 73.8z"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 640 512"><path d="M216 288h-48c-8.84 0-16 7.16-16 16v192c0 8.84 7.16 16 16 16h48c8.84 0 16-7.16 16-16V304c0-8.84-7.16-16-16-16zM88 384H40c-8.84 0-16 7.16-16 16v96c0 8.84 7.16 16 16 16h48c8.84 0 16-7.16 16-16v-96c0-8.84-7.16-16-16-16zm256-192h-48c-8.84 0-16 7.16-16 16v288c0 8.84 7.16 16 16 16h48c8.84 0 16-7.16 16-16V208c0-8.84-7.16-16-16-16zm128-96h-48c-8.84 0-16 7.16-16 16v384c0 8.84 7.16 16 16 16h48c8.84 0 16-7.16 16-16V112c0-8.84-7.16-16-16-16zM600 0h-48c-8.84 0-16 7.16-16 16v480c0 8.84 7.16 16 16 16h48c8.84 0 16-7.16 16-16V16c0-8.84-7.16-16-16-16z"/></symbol>
+  </svg>
   <canvas id="hero-bg" aria-hidden="true"></canvas>
   <div class="bg-glow"></div>
   <div class="bg-veil"></div>
 
   <nav id="nav">
     <a class="logo" href="#hero">AT<span>.</span></a>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><svg class="ic" style="width:0.875em" aria-hidden="true" focusable="false"><use href="#i-bars"/></svg></button>
     <ul class="nav-links">
       <li><a href="#hero">Home</a></li>
       <li><a href="#research">Research</a></li>
@@ -31,10 +45,10 @@
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
       <li class="nav-social">
-        <a href="https://github.com/Alessandro97" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/alessandro-traspadini" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="https://scholar.google.com/citations?user=XNSaRhIAAAAJ" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-        <a href="mailto:traspadini@dei.unipd.it" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://github.com/Alessandro97" aria-label="GitHub"><svg class="ic" style="width:0.96875em" aria-hidden="true" focusable="false"><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/alessandro-traspadini" aria-label="LinkedIn"><svg class="ic" style="width:0.875em" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=XNSaRhIAAAAJ" aria-label="Google Scholar"><svg class="ic" style="width:1.25em" aria-hidden="true" focusable="false"><use href="#i-graduation-cap"/></svg></a>
+        <a href="mailto:traspadini@dei.unipd.it" aria-label="Email"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-envelope"/></svg></a>
       </li>
     </ul>
   </nav>
@@ -46,70 +60,108 @@
     </div>
     <p class="role">Post-Doctoral Researcher · <span class="rot" id="rot">Non-Terrestrial Networks</span></p>
     <div class="cta">
-      <a class="btn primary" href="#research">Explore my research →</a>
-      <a class="btn ghost" href="PDF/CV-Traspadini.pdf"><i class="fas fa-download"></i> Download CV</a>
+      <a class="btn primary" href="#research">Explore my research</a>
+      <a class="btn ghost" href="PDF/CV-Traspadini.pdf"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Download CV</a>
     </div>
     </div>
   </header>
   <main>
     <section id="research" class="section">
-  <div class="section-label reveal">About</div>
   <h2 class="section-title reveal">Research</h2>
   <p class="bio reveal">I am a Post-Doctoral Researcher in Information Engineering at the University of Padova, where I recently completed my Ph.D. in 2026. My academic background includes a B.Sc. in Information Engineering and an M.Sc. in Telecommunications Engineering from the University of Padova, as well as a Double Degree M.Sc. in Communication Engineering from National Taiwan University.</p>
   <p class="bio reveal">My research focuses on non-terrestrial networks (NTNs) and 5G/6G wireless systems, with emphasis on integrated satellite–terrestrial architectures, mobility-aware resource allocation, and network optimization for next-generation communication systems.</p>
   <div class="cards reveal">
-    <div class="glass-card"><div class="card-ic"><i class="fas fa-signal" aria-hidden="true"></i></div><h3>5G/6G Network Optimization</h3><p>System-level modeling, simulation, and full-stack protocol design to optimize next-generation 5G and 6G wireless networks.</p></div>
-    <div class="glass-card"><div class="card-ic"><i class="fas fa-satellite" aria-hidden="true"></i></div><h3>Non-Terrestrial Networks</h3><p>Integrated satellite–terrestrial architectures and IoT over non-terrestrial networks (IoT-NTN) for resilient global connectivity.</p></div>
-    <div class="glass-card"><div class="card-ic"><i class="fas fa-broadcast-tower" aria-hidden="true"></i></div><h3>Resilient &amp; Ubiquitous Connectivity</h3><p>Integrated Access and Backhaul (IAB), edge, and relaying solutions that bring reliable coverage to remote and challenging environments.</p></div>
+    <div class="area-card"><div class="card-ic"><svg class="ic" style="width:1.25em" aria-hidden="true" focusable="false"><use href="#i-signal"/></svg></div><h3>5G/6G Network Optimization</h3><p>System-level modeling, simulation, and full-stack protocol design to optimize next-generation 5G and 6G wireless networks.</p></div>
+    <div class="area-card"><div class="card-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-satellite"/></svg></div><h3>Non-Terrestrial Networks</h3><p>Integrated satellite–terrestrial architectures and IoT over non-terrestrial networks (IoT-NTN) for resilient global connectivity.</p></div>
+    <div class="area-card"><div class="card-ic"><svg class="ic" style="width:1.25em" aria-hidden="true" focusable="false"><use href="#i-broadcast-tower"/></svg></div><h3>Resilient &amp; Ubiquitous Connectivity</h3><p>Integrated Access and Backhaul (IAB), edge, and relaying solutions that bring reliable coverage to remote and challenging environments.</p></div>
   </div>
 </section>
     <section id="publications" class="section">
-  <div class="section-label reveal">Selected work</div>
   <h2 class="section-title reveal">Publications</h2>
-  <ul class="pub-list">
-    <li class="pub reveal"><span class="tag journal">Journal</span><div class="pub-body"><p>M. Figaro, F. Rossato, M. Giordani, <b>A. Traspadini</b>, T. Shimizu, C. Mahabal, et al. "5G NR non-terrestrial networks: from early results to the road ahead." <i>npj Wireless Technology</i>, 2026.</p><a class="pub-link" href="https://www.nature.com/articles/s44459-026-00029-y">View →</a></div></li>
-    <li class="pub reveal"><span class="tag journal">Journal</span><div class="pub-body"><p><b>A. Traspadini</b>, M. Pagin, R. Ihamouine, R. Lucas, A. Noren, M. Zorzi, et al. "End-to-End Simulation of 5G NR Integrated Access and Backhaul Networks for Remote Maritime Connectivity." <i>IEEE Transactions on Communications</i>, 2026.</p><a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/11543385">View →</a></div></li>
-    <li class="pub reveal"><span class="tag conf">Conference</span><div class="pub-body"><p><b>A. Traspadini</b>, M. Zorzi, M. Giordani. "Performance Evaluation of LoRa for IoT Applications in Non-Terrestrial Networks via ns-3." <i>IEEE Global Communications Conference (GLOBECOM)</i>, 2025.</p><a class="pub-link" href="https://ieeexplore.ieee.org/document/11432761">View →</a></div></li>
-    <li class="pub reveal"><span class="tag conf">Conference</span><div class="pub-body"><p><b>A. Traspadini</b>, A. A. Deshpande, M. Giordani, C. Mahabal, T. Shimizu, M. Zorzi. "Sensing-Based Beamformed Resource Allocation in Standalone Millimeter-Wave Vehicular Networks." <i>IEEE International Conference on Communications (ICC)</i>, 2025.</p><a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/11161005">View →</a></div></li>
-    <li class="pub reveal"><span class="tag conf">Conference</span><div class="pub-body"><p>A. Bonora, <b>A. Traspadini</b>, M. Giordani, M. Zorzi. "Performance Evaluation of Satellite-Based Data Offloading on Starlink Constellations." <i>IEEE Wireless Communications and Networking Conference (WCNC)</i>, 2025.</p><a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/10978515">View →</a></div></li>
-    <li class="pub reveal"><span class="tag conf">Conference</span><div class="pub-body"><p><b>A. Traspadini</b>, M. Giordani, M. Zorzi. "Enhanced Time Division Duplexing Slot Allocation and Scheduling in Non-Terrestrial Networks." <i>58th Asilomar Conference on Signals, Systems, and Computers</i>, 2024.</p><a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/10942768">View →</a></div></li>
-    <li class="pub reveal"><span class="tag conf">Conference</span><div class="pub-body"><p>S. Baldoni, F. Battisti, F. Chiariotti, F. Mistrorigo, A. B. Shofi, P. Testolina, <b>A. Traspadini</b>, A. Zanella, M. Zorzi. "QuestSet: A VR Dataset for Network and Quality of Experience Studies." <i>Proceedings of the 15th ACM Multimedia Systems Conference (MMSys)</i>, 2024.</p><a class="pub-link" href="https://dl.acm.org/doi/abs/10.1145/3625468.3652187">View →</a></div></li>
-    <li class="pub reveal"><span class="tag conf">Conference</span><div class="pub-body"><p><b>A. Traspadini</b>, M. Giordani, G. Giambene, T. De Cola, M. Zorzi. "On the Energy Consumption of UAV Edge Computing in Non-Terrestrial Networks." <i>57th Asilomar Conference on Signals, Systems, and Computers</i>, 2023.</p><a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/10476934">View →</a></div></li>
-    <li class="pub reveal"><span class="tag journal">Journal</span><div class="pub-body"><p><b>A. Traspadini</b>, M. Giordani, G. Giambene, M. Zorzi. "Real-Time HAP-Assisted Vehicular Edge Computing for Rural Areas." <i>IEEE Wireless Communications Letters</i>, 12(4):674-678, 2023.</p><a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/10024371">View →</a></div></li>
-    <li class="pub reveal"><span class="tag conf">Conference</span><div class="pub-body"><p>D. Wang, <b>A. Traspadini</b>, M. Giordani, M.-S. Alouini, M. Zorzi. "On the Performance of Non-Terrestrial Networks to Support the Internet of Things." <i>56th Asilomar Conference on Signals, Systems, and Computers</i>, 2022.</p><a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/10052102">View →</a></div></li>
-    <li class="pub reveal"><span class="tag conf">Conference</span><div class="pub-body"><p><b>A. Traspadini</b>, M. Giordani, M. Zorzi. "UAV/HAP-Assisted Vehicular Edge Computing in 6G: Where and What to Offload?" <i>Joint European Conference on Networks and Communications & 6G Summit (EuCNC/6G Summit)</i>, 2022.</p><a class="pub-link" href="https://ieeexplore.ieee.org/document/9815734">View →</a></div></li>
-    <li class="pub reveal"><span class="tag conf">Conference</span><div class="pub-body"><p>P. Testolina, M. Lecci, <b>A. Traspadini</b>, M. Zorzi. "An Open Framework to Model Diffraction by Dynamic Blockers in Millimeter Wave Simulations." <i>20th Mediterranean Communication and Computer Networking Conference (MedComNet)</i>, 2022.</p><a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/9810361">View →</a></div></li>
-  </ul>
-  <a class="scholar-link reveal" href="https://scholar.google.com/citations?user=XNSaRhIAAAAJ"><i class="fas fa-graduation-cap"></i> Full list on Google Scholar →</a>
+
+  <div class="pub-year reveal">
+    <h3 class="year">2026</h3>
+    <ol class="pub-list">
+      <li class="pub"><p class="cite">M. Figaro, F. Rossato, M. Giordani, <b>A. Traspadini</b>, T. Shimizu, C. Mahabal, et al. “5G NR non-terrestrial networks: from early results to the road ahead.” <i>npj Wireless Technology</i>.</p>
+        <p class="pub-meta"><span class="kind journal">Journal</span><a href="https://www.nature.com/articles/s44459-026-00029-y">Nature</a></p></li>
+      <li class="pub"><p class="cite"><b>A. Traspadini</b>, M. Pagin, R. Ihamouine, R. Lucas, A. Noren, M. Zorzi, et al. “End-to-End Simulation of 5G NR Integrated Access and Backhaul Networks for Remote Maritime Connectivity.” <i>IEEE Transactions on Communications</i>.</p>
+        <p class="pub-meta"><span class="kind journal">Journal</span><a href="https://ieeexplore.ieee.org/abstract/document/11543385">IEEE Xplore</a></p></li>
+    </ol>
+  </div>
+
+  <div class="pub-year reveal">
+    <h3 class="year">2025</h3>
+    <ol class="pub-list">
+      <li class="pub"><p class="cite"><b>A. Traspadini</b>, M. Zorzi, M. Giordani. “Performance Evaluation of LoRa for IoT Applications in Non-Terrestrial Networks via ns-3.” <i>IEEE Global Communications Conference (GLOBECOM)</i>.</p>
+        <p class="pub-meta"><span class="kind conf">Conference</span><a href="https://ieeexplore.ieee.org/document/11432761">IEEE Xplore</a></p></li>
+      <li class="pub"><p class="cite"><b>A. Traspadini</b>, A. A. Deshpande, M. Giordani, C. Mahabal, T. Shimizu, M. Zorzi. “Sensing-Based Beamformed Resource Allocation in Standalone Millimeter-Wave Vehicular Networks.” <i>IEEE International Conference on Communications (ICC)</i>.</p>
+        <p class="pub-meta"><span class="kind conf">Conference</span><a href="https://ieeexplore.ieee.org/abstract/document/11161005">IEEE Xplore</a></p></li>
+      <li class="pub"><p class="cite">A. Bonora, <b>A. Traspadini</b>, M. Giordani, M. Zorzi. “Performance Evaluation of Satellite-Based Data Offloading on Starlink Constellations.” <i>IEEE Wireless Communications and Networking Conference (WCNC)</i>.</p>
+        <p class="pub-meta"><span class="kind conf">Conference</span><a href="https://ieeexplore.ieee.org/abstract/document/10978515">IEEE Xplore</a></p></li>
+    </ol>
+  </div>
+
+  <div class="pub-year reveal">
+    <h3 class="year">2024</h3>
+    <ol class="pub-list">
+      <li class="pub"><p class="cite"><b>A. Traspadini</b>, M. Giordani, M. Zorzi. “Enhanced Time Division Duplexing Slot Allocation and Scheduling in Non-Terrestrial Networks.” <i>58th Asilomar Conference on Signals, Systems, and Computers</i>.</p>
+        <p class="pub-meta"><span class="kind conf">Conference</span><a href="https://ieeexplore.ieee.org/abstract/document/10942768">IEEE Xplore</a></p></li>
+      <li class="pub"><p class="cite">S. Baldoni, F. Battisti, F. Chiariotti, F. Mistrorigo, A. B. Shofi, P. Testolina, <b>A. Traspadini</b>, A. Zanella, M. Zorzi. “QuestSet: A VR Dataset for Network and Quality of Experience Studies.” <i>Proceedings of the 15th ACM Multimedia Systems Conference (MMSys)</i>.</p>
+        <p class="pub-meta"><span class="kind conf">Conference</span><a href="https://dl.acm.org/doi/abs/10.1145/3625468.3652187">ACM DL</a></p></li>
+    </ol>
+  </div>
+
+  <div class="pub-year reveal">
+    <h3 class="year">2023</h3>
+    <ol class="pub-list">
+      <li class="pub"><p class="cite"><b>A. Traspadini</b>, M. Giordani, G. Giambene, T. De Cola, M. Zorzi. “On the Energy Consumption of UAV Edge Computing in Non-Terrestrial Networks.” <i>57th Asilomar Conference on Signals, Systems, and Computers</i>.</p>
+        <p class="pub-meta"><span class="kind conf">Conference</span><a href="https://ieeexplore.ieee.org/abstract/document/10476934">IEEE Xplore</a></p></li>
+      <li class="pub"><p class="cite"><b>A. Traspadini</b>, M. Giordani, G. Giambene, M. Zorzi. “Real-Time HAP-Assisted Vehicular Edge Computing for Rural Areas.” <i>IEEE Wireless Communications Letters</i>, 12(4):674-678.</p>
+        <p class="pub-meta"><span class="kind journal">Journal</span><a href="https://ieeexplore.ieee.org/abstract/document/10024371">IEEE Xplore</a></p></li>
+    </ol>
+  </div>
+
+  <div class="pub-year reveal">
+    <h3 class="year">2022</h3>
+    <ol class="pub-list">
+      <li class="pub"><p class="cite">D. Wang, <b>A. Traspadini</b>, M. Giordani, M.-S. Alouini, M. Zorzi. “On the Performance of Non-Terrestrial Networks to Support the Internet of Things.” <i>56th Asilomar Conference on Signals, Systems, and Computers</i>.</p>
+        <p class="pub-meta"><span class="kind conf">Conference</span><a href="https://ieeexplore.ieee.org/abstract/document/10052102">IEEE Xplore</a></p></li>
+      <li class="pub"><p class="cite"><b>A. Traspadini</b>, M. Giordani, M. Zorzi. “UAV/HAP-Assisted Vehicular Edge Computing in 6G: Where and What to Offload?” <i>Joint European Conference on Networks and Communications &amp; 6G Summit (EuCNC/6G Summit)</i>.</p>
+        <p class="pub-meta"><span class="kind conf">Conference</span><a href="https://ieeexplore.ieee.org/document/9815734">IEEE Xplore</a></p></li>
+      <li class="pub"><p class="cite">P. Testolina, M. Lecci, <b>A. Traspadini</b>, M. Zorzi. “An Open Framework to Model Diffraction by Dynamic Blockers in Millimeter Wave Simulations.” <i>20th Mediterranean Communication and Computer Networking Conference (MedComNet)</i>.</p>
+        <p class="pub-meta"><span class="kind conf">Conference</span><a href="https://ieeexplore.ieee.org/abstract/document/9810361">IEEE Xplore</a></p></li>
+    </ol>
+  </div>
+
+  <a class="scholar-link reveal" href="https://scholar.google.com/citations?user=XNSaRhIAAAAJ"><svg class="ic" style="width:1.25em" aria-hidden="true" focusable="false"><use href="#i-graduation-cap"/></svg> Full list on Google Scholar</a>
 </section>
     <section id="education" class="section">
-  <div class="section-label reveal">Background</div>
   <h2 class="section-title reveal">Education</h2>
   <div class="timeline">
-    <div class="edu reveal"><div class="edu-year">2026</div><div class="edu-body"><h3>Ph.D. in Information Engineering</h3><p class="edu-org">University of Padova</p><p>Dissertation: "Analysis, Design and Optimization of Non-Terrestrial Networks for 6G." Advisor: Prof. Michele Zorzi.</p></div></div>
-    <div class="edu reveal"><div class="edu-year">2021</div><div class="edu-body"><h3>M.Sc. in ICT for Internet and Multimedia — Telecommunications</h3><p class="edu-org">University of Padova</p><p>Thesis: "Scheduling for MU-MIMO using hybrid analog and digital beamforming based on DPC." Supervisors: Prof. Michele Zorzi, Prof. Hsuan-Jung Su.</p></div></div>
+    <div class="edu reveal"><div class="edu-year">2026</div><div class="edu-body"><h3>Ph.D. in Information Engineering</h3><p class="edu-org">University of Padova</p><p>Dissertation: “Analysis, Design and Optimization of Non-Terrestrial Networks for 6G.” Advisor: Prof. Michele Zorzi.</p></div></div>
+    <div class="edu reveal"><div class="edu-year">2021</div><div class="edu-body"><h3>M.Sc. in ICT for Internet and Multimedia — Telecommunications</h3><p class="edu-org">University of Padova</p><p>Thesis: “Scheduling for MU-MIMO using hybrid analog and digital beamforming based on DPC.” Supervisors: Prof. Michele Zorzi, Prof. Hsuan-Jung Su.</p></div></div>
     <div class="edu reveal"><div class="edu-year">2021</div><div class="edu-body"><h3>Double Degree M.Sc. in Communication Engineering</h3><p class="edu-org">National Taiwan University</p><p>Graduate Institute of Communication Engineering — joint program with the University of Padova.</p></div></div>
-    <div class="edu reveal"><div class="edu-year">2019</div><div class="edu-body"><h3>B.Sc. in Information Engineering</h3><p class="edu-org">University of Padova</p><p>Thesis: "Control of a self-balancing robot." Supervisor: Prof. Mauro Bisiacco.</p></div></div>
+    <div class="edu reveal"><div class="edu-year">2019</div><div class="edu-body"><h3>B.Sc. in Information Engineering</h3><p class="edu-org">University of Padova</p><p>Thesis: “Control of a self-balancing robot.” Supervisor: Prof. Mauro Bisiacco.</p></div></div>
   </div>
 </section>
     <section id="contact" class="section">
-  <div class="section-label reveal">Get in touch</div>
   <h2 class="section-title reveal">Contact</h2>
   <p class="bio reveal">Open to collaborations and research discussions. Reach me at
     <a class="inline-link" href="mailto:traspadini@dei.unipd.it">traspadini@dei.unipd.it</a> or use the form below.</p>
   <form class="contact-form reveal" method="post" action="https://formspree.io/f/xzbobndq">
     <div class="form-row">
-      <input type="text" name="name" placeholder="Name" required/>
-      <input type="email" name="email" placeholder="Email" required/>
+      <div class="field"><label class="sr-only" for="cf-name">Name</label><input id="cf-name" type="text" name="name" placeholder="Name" autocomplete="name" required/></div>
+      <div class="field"><label class="sr-only" for="cf-email">Email</label><input id="cf-email" type="email" name="email" placeholder="Email" autocomplete="email" required/></div>
     </div>
-    <textarea name="message" rows="5" placeholder="Message" required></textarea>
-    <button type="submit" class="btn primary"><i class="fas fa-paper-plane"></i> Send message</button>
+    <label class="sr-only" for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="5" placeholder="Message" required></textarea>
+    <button type="submit" class="btn primary"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-paper-plane"/></svg> Send message</button>
   </form>
   <div class="contact-social reveal">
-    <a href="https://github.com/Alessandro97" aria-label="GitHub"><i class="fab fa-github"></i></a>
-    <a href="https://www.linkedin.com/in/alessandro-traspadini" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-    <a href="https://scholar.google.com/citations?user=XNSaRhIAAAAJ" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-    <a href="mailto:traspadini@dei.unipd.it" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <a href="https://github.com/Alessandro97" aria-label="GitHub"><svg class="ic" style="width:0.96875em" aria-hidden="true" focusable="false"><use href="#i-github"/></svg></a>
+    <a href="https://www.linkedin.com/in/alessandro-traspadini" aria-label="LinkedIn"><svg class="ic" style="width:0.875em" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a>
+    <a href="https://scholar.google.com/citations?user=XNSaRhIAAAAJ" aria-label="Google Scholar"><svg class="ic" style="width:1.25em" aria-hidden="true" focusable="false"><use href="#i-graduation-cap"/></svg></a>
+    <a href="mailto:traspadini@dei.unipd.it" aria-label="Email"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-envelope"/></svg></a>
   </div>
 </section>
   </main>

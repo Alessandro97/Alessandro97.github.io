@@ -1,12 +1,15 @@
 const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = matchMedia('(max-width: 768px)').matches;
+// phones, upright or sideways, only see a thin slice of the scene, with satellites drifting
+// behind the name: they get the earth and stars alone, as a still picture (no animation loop)
+const phone = matchMedia('(max-width: 768px), (max-height: 500px)');
 const DPR = Math.min(devicePixelRatio || 1, 2);
 
 const c=document.getElementById('hero-bg'),x=c.getContext('2d');
 function rs(){c.width=innerWidth*DPR;c.height=innerHeight*DPR;x.setTransform(DPR,0,0,DPR,0,0);}
 rs();
 // resizing clears the canvas; repaint it when no animation loop is running (reduced motion, or faded)
-addEventListener('resize',()=>{rs();if(prefersReduced||faded)frame();});
+addEventListener('resize',()=>{rs();if(prefersReduced||faded||phone.matches)frame();});
 const w=()=>innerWidth,h=()=>innerHeight;
 
 // as the hero scrolls away the satellites, beams and links fade out completely and the
@@ -122,7 +125,7 @@ function frame(){
     x.beginPath();x.arc(g.x,g.y-15,2.4,0,6.28);x.fillStyle='#ff8a8a';x.shadowBlur=8;x.shadowColor='#ff6b6b';x.fill();x.shadowBlur=0;});
 
   // satellites, links, beams and pulses: one layer that fades out on scroll
-  if(satAlpha<=0)return;
+  if(satAlpha<=0||phone.matches)return;
   x.globalAlpha=satAlpha;
   const satPos=sats.map(s=>{s.ang+=s.sp;if(s.ang>-0.55)s.ang=-2.35;const Ro=R+Hd*s.layer;return{x:cx+Ro*Math.cos(s.ang),y:cy+Ro*Math.sin(s.ang),s};});
 
@@ -212,9 +215,9 @@ function frame(){
   x.globalAlpha=1;
 }
 
-// a single animation loop: never started twice, idle while the tab is hidden or the animation is faded
+// a single animation loop: never started twice, idle while the tab is hidden, the animation is faded, or on phones
 function tick(){rafId=0;frame();schedule();}
-function schedule(){if(!rafId&&!prefersReduced&&!document.hidden&&!faded)rafId=requestAnimationFrame(tick);}
+function schedule(){if(!rafId&&!prefersReduced&&!document.hidden&&!faded&&!phone.matches)rafId=requestAnimationFrame(tick);}
 
 const words=["Non-Terrestrial Networks","Integrated Access & Backhaul","UAV & HAP Edge Computing","6G Connectivity","Satellite IoT","MIMO Beamforming"];
 let wi=0,rotPaused=false;const el=document.getElementById('rot');el.style.transition='opacity .25s';
@@ -227,6 +230,7 @@ if(!prefersReduced){
 }
 
 document.addEventListener('visibilitychange',schedule);
+phone.addEventListener('change',()=>{frame();schedule();}); // e.g. a desktop window narrowed to phone width
 dim();frame();schedule();
 
 // mobile menu toggle
